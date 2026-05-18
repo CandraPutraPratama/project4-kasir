@@ -35,6 +35,7 @@ $query_detail = pg_query_params(
     <meta charset="UTF-8">
     <title>Detail Transaksi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/style.css" rel="stylesheet">
 
     <style>
         @media print {
@@ -63,10 +64,10 @@ $query_detail = pg_query_params(
 </nav>
 
 <div class="container mt-4">
-    <div class="card shadow-sm">
+    <div class="card content-card">
         <div class="card-body">
 
-            <h3 class="text-center">Struk Transaksi</h3>
+            <h3 class="text-center page-title">Struk Transaksi</h3>
             <hr>
 
             <p>

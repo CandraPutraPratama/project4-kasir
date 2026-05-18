@@ -10,6 +10,7 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY id_produk DESC");
     <meta charset="UTF-8">
     <title>Data Produk</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/style.css" rel="stylesheet">
 </head>
 
 <body class="bg-light">
@@ -22,11 +23,12 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY id_produk DESC");
 
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Data Produk</h3>
+        <h3 class="page-title mb-0">Data Produk</h3>
+        <small class="text-muted">Kelola data produk, harga dan stok barang</small>
         <a href="tambah.php" class="btn btn-primary">+ Tambah Produk</a>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card content-card">
         <div class="card-body">
 
             <table class="table table-bordered table-striped align-middle">
@@ -49,7 +51,13 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY id_produk DESC");
                             <td><?= $no++; ?></td>
                             <td><?= htmlspecialchars($data['nama_produk']); ?></td>
                             <td>Rp <?= number_format($data['harga'], 0, ',', '.'); ?></td>
-                            <td><?= $data['stok']; ?></td>
+                            <td>
+                                <?php if ($data['stok'] <= 5) { ?>
+                                    <span class="badge bg-danger badge-stock"><?= $data['stok']; ?>Stok Rendah</span>
+                                <?php } else { ?>
+                                    <span class="badge bg-success badge-stock"><?= $data['stok']; ?>Tersedia</span>
+                                <?php } ?>
+                            </td>
                             <td>
                                 <a href="edit.php?id=<?= $data['id_produk']; ?>" class="btn btn-warning btn-sm">Edit</a>
                                 <a href="hapus.php?id=<?= $data['id_produk']; ?>" 

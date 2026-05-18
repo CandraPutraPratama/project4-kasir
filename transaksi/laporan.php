@@ -49,6 +49,7 @@ $total_data = pg_fetch_assoc($query_total);
     <meta charset="UTF-8">
     <title>Laporan Penjualan</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/style.css" rel="stylesheet">
 
     <style>
         @media print {
@@ -79,11 +80,12 @@ $total_data = pg_fetch_assoc($query_total);
 <div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-center mb-3 no-print">
-        <h3>Laporan Penjualan</h3>
+        <h3 class="page-title mb-0">Laporan Penjualan</h3>
+        <small class="text-muted">Filter dan cetak laporan transaksi berdasarkan tanggal</small>
         <a href="../index.php" class="btn btn-secondary">Kembali</a>
     </div>
 
-    <div class="card shadow-sm mb-4 no-print">
+    <div class="card content-card mb-4 no-print">
         <div class="card-body">
             <form method="GET" class="row g-3">
                 <div class="col-md-4">
@@ -111,10 +113,10 @@ $total_data = pg_fetch_assoc($query_total);
         </div>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card content-card">
         <div class="card-body">
 
-            <h3 class="text-center">Laporan Penjualan</h3>
+            <h3 class="text-center page-title">Laporan Penjualan</h3>
 
             <?php if (!empty($tanggal_mulai) && !empty($tanggal_selesai)) { ?>
                 <p class="text-center">

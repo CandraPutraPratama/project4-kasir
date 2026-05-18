@@ -10,6 +10,7 @@ $query_produk = pg_query($conn, "SELECT * FROM produk WHERE stok > 0 ORDER BY na
     <meta charset="UTF-8">
     <title>Transaksi Baru</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/style.css" rel="stylesheet">
 </head>
 
 <body class="bg-light">
@@ -20,10 +21,11 @@ $query_produk = pg_query($conn, "SELECT * FROM produk WHERE stok > 0 ORDER BY na
     </div>
 </nav>
 
-<div class="container mt-4">
-    <h3 class="mb-3">Transaksi Baru</h3>
+<div class="mb-3">
+    <h3 class="page-title mb-0">Transaksi Baru</h3>
+    <small class="text-muted">Pilih produk, masukkan jumlah beli, lalu simpan transaksi</small>
 
-    <div class="card shadow-sm">
+    <div class="card content-card">
         <div class="card-body">
 
             <form action="simpan.php" method="POST">
