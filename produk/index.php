@@ -1,7 +1,19 @@
 <?php
 include '../config/koneksi.php';
 
-$query = pg_query($conn, "SELECT * FROM produk ORDER BY id_produk DESC");
+$keyword = $_GET['keyword'] ?? '';
+
+if (!empty($keyword)) {
+    $query = pg_query_params(
+        $conn,
+        "SELECT * FROM produk 
+         WHERE nama_produk ILIKE $1 
+         ORDER BY id_produk DESC",
+        array('%' . $keyword . '%')
+    );
+} else {
+    $query = pg_query($conn, "SELECT * FROM produk ORDER BY id_produk DESC");
+}
 ?>
 
 <!DOCTYPE html>
@@ -27,6 +39,31 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY id_produk DESC");
         <small class="text-muted">Kelola data produk, harga dan stok barang</small>
         <a href="tambah.php" class="btn btn-primary">+ Tambah Produk</a>
     </div>
+
+    <div class="card content-card mb-3">
+        <div class="card-body">
+            <form method="GET" class="row g-2">
+                <div class="col-md-9">
+                    <input type="text"
+                        name="keyword"
+                        class="form-control"
+                        placeholder="Cari nama produk..."
+                        value="<?= htmlspecialchars($keyword); ?>">
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">Cari</button>
+                    <a href="index.php" class="btn btn-secondary">Reset</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <?php if (!empty($keyword)) { ?>
+        <div class="alert alert-info">
+            Hasil pencarian untuk: <strong><?= htmlspecialchars($keyword); ?></strong>
+        </div>
+    <?php } ?>
 
     <div class="card content-card">
         <div class="card-body">
@@ -71,7 +108,13 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY id_produk DESC");
 
                     <?php if (pg_num_rows($query) == 0) { ?>
                         <tr>
-                            <td colspan="5" class="text-center">Belum ada data produk.</td>
+                            <td colspan="5" class="text-center">
+                                <?php if (!empty($keyword)) { ?>
+                                    Produk dengan kata kunci <strong><?= htmlspecialchars($keyword); ?></strong> tidak ditemukan.
+                                <?php } else { ?>
+                                    Belum ada data produk.
+                                <?php } ?>
+                            </td>
                         </tr>
                     <?php } ?>
                 </tbody>
