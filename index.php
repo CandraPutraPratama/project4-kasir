@@ -75,6 +75,7 @@ $data_pendapatan = pg_fetch_assoc($query_pendapatan);
         <a href="produk/index.php" class="btn btn-primary">Kelola Produk</a>
         <a href="transaksi/index.php" class="btn btn-success">Transaksi Baru</a>
         <a href="transaksi/riwayat.php" class="btn btn-secondary">Riwayat Transaksi</a>
+        <a href="transaksi/laporan.php" class="btn btn-warning">Laporan</a>
     </div>
 </div>
 
