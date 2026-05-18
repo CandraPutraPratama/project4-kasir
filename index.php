@@ -31,6 +31,7 @@ $data_pendapatan = pg_fetch_assoc($query_pendapatan);
 
         <div>
             <a href="produk/index.php" class="btn btn-outline-light btn-sm">Produk</a>
+            <a href="stok/index.php" class="btn btn-outline-light btn-sm">Stok</a>
             <a href="transaksi/index.php" class="btn btn-outline-light btn-sm">Transaksi</a>
             <a href="transaksi/laporan.php" class="btn btn-warning btn-sm">Laporan</a>
         </div>
@@ -87,6 +88,7 @@ $data_pendapatan = pg_fetch_assoc($query_pendapatan);
 
             <div class="main-menu">
                 <a href="produk/index.php" class="btn btn-primary">Kelola Produk</a>
+                <a href="stok/index.php" class="btn btn-info">Kelola Stok</a>
                 <a href="transaksi/index.php" class="btn btn-success">Transaksi Baru</a>
                 <a href="transaksi/riwayat.php" class="btn btn-secondary">Riwayat Transaksi</a>
                 <a href="transaksi/laporan.php" class="btn btn-warning">Laporan Penjualan</a>
