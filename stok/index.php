@@ -10,14 +10,14 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY nama_produk ASC");
     <meta charset="UTF-8">
     <title>Kelola Stok</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/style.css" rel="stylesheet">
+    <link href="../assets/style.css?v=2" rel="stylesheet">
 </head>
 
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="../index.php">Sistem Kasir</a>
+        <a class="navbar-brand" href="../index.php"><img src="../assets/logo-creativity-infinity.png" alt="Creativity Infinity" class="navbar-logo" width="36" height="36">Sistem Kasir</a>
 
         <div>
             <a href="../index.php" class="btn btn-outline-light btn-sm">Dashboard</a>
@@ -30,9 +30,9 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY nama_produk ASC");
 </nav>
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="page-header">
         <div>
-            <h3 class="page-title mb-0">Kelola Stok</h3>
+            <h3 class="page-title mb-1">Kelola Stok</h3>
             <small class="text-muted">Tambah atau kurangi stok produk secara manual.</small>
         </div>
 
@@ -42,8 +42,9 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY nama_produk ASC");
     <div class="card content-card">
         <div class="card-body">
 
-            <table class="table table-bordered table-striped align-middle">
-                <thead class="table-dark">
+            <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
                     <tr>
                         <th width="5%">No</th>
                         <th>Nama Produk</th>
@@ -70,6 +71,7 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY nama_produk ASC");
                                 <?php } ?>
                             </td>
                             <td>
+                                <div class="action-row">
                                 <a href="tambah.php?id=<?= $data['id_produk']; ?>&tipe=masuk" class="btn btn-success btn-sm">
                                     Stok Masuk
                                 </a>
@@ -77,6 +79,7 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY nama_produk ASC");
                                 <a href="tambah.php?id=<?= $data['id_produk']; ?>&tipe=keluar" class="btn btn-danger btn-sm">
                                     Stok Keluar
                                 </a>
+                                </div>
                             </td>
                         </tr>
                     <?php } ?>
@@ -88,8 +91,11 @@ $query = pg_query($conn, "SELECT * FROM produk ORDER BY nama_produk ASC");
                     <?php } ?>
                 </tbody>
             </table>
+            </div>
 
-            <a href="../index.php" class="btn btn-secondary">Kembali</a>
+            <div class="mt-3">
+                <a href="../index.php" class="btn btn-secondary">Kembali</a>
+            </div>
 
         </div>
     </div>

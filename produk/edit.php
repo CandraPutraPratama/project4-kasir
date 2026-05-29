@@ -26,19 +26,31 @@ if (!$data) {
     <meta charset="UTF-8">
     <title>Edit Produk</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/style.css" rel="stylesheet">
+    <link href="../assets/style.css?v=2" rel="stylesheet">
 </head>
 
 <body class="bg-light">
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="../index.php">Project 4 - Sistem Kasir</a>
+        <a class="navbar-brand" href="../index.php"><img src="../assets/logo-creativity-infinity.png" alt="Creativity Infinity" class="navbar-logo" width="36" height="36">Sistem Kasir</a>
+
+        <div>
+            <a href="../index.php" class="btn btn-outline-light btn-sm">Dashboard</a>
+            <a href="index.php" class="btn btn-outline-light btn-sm">Produk</a>
+            <a href="../stok/index.php" class="btn btn-outline-light btn-sm">Stok</a>
+            <a href="../transaksi/index.php" class="btn btn-outline-light btn-sm">Transaksi</a>
+        </div>
     </div>
 </nav>
 
 <div class="container mt-4">
-    <h3 class="page-title mb-3">Edit Produk</h3>
+    <div class="page-header">
+        <div>
+            <h3 class="page-title mb-1">Edit Produk</h3>
+            <small class="text-muted">Perbarui nama, harga, atau stok awal produk.</small>
+        </div>
+    </div>
 
     <div class="card content-card">
         <div class="card-body">
@@ -75,8 +87,10 @@ if (!$data) {
                            min="0">
                 </div>
 
-                <button type="submit" class="btn btn-warning">Update</button>
-                <a href="index.php" class="btn btn-secondary">Batal</a>
+                <div class="action-row">
+                    <button type="submit" class="btn btn-warning">Update</button>
+                    <a href="index.php" class="btn btn-secondary">Batal</a>
+                </div>
             </form>
 
         </div>

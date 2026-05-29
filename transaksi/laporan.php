@@ -49,7 +49,7 @@ $total_data = pg_fetch_assoc($query_total);
     <meta charset="UTF-8">
     <title>Laporan Penjualan</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/style.css" rel="stylesheet">
+    <link href="../assets/style.css?v=2" rel="stylesheet">
 
     <style>
         @media print {
@@ -73,15 +73,24 @@ $total_data = pg_fetch_assoc($query_total);
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark no-print">
     <div class="container">
-        <a class="navbar-brand" href="../index.php">Project 4 - Sistem Kasir</a>
+        <a class="navbar-brand" href="../index.php"><img src="../assets/logo-creativity-infinity.png" alt="Creativity Infinity" class="navbar-logo" width="36" height="36">Sistem Kasir</a>
+
+        <div>
+            <a href="../index.php" class="btn btn-outline-light btn-sm">Dashboard</a>
+            <a href="../produk/index.php" class="btn btn-outline-light btn-sm">Produk</a>
+            <a href="../stok/index.php" class="btn btn-outline-light btn-sm">Stok</a>
+            <a href="index.php" class="btn btn-outline-light btn-sm">Transaksi</a>
+        </div>
     </div>
 </nav>
 
 <div class="container mt-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-3 no-print">
-        <h3 class="page-title mb-0">Laporan Penjualan</h3>
-        <small class="text-muted">Filter dan cetak laporan transaksi berdasarkan tanggal</small>
+    <div class="page-header no-print">
+        <div>
+            <h3 class="page-title mb-1">Laporan Penjualan</h3>
+            <small class="text-muted">Filter dan cetak laporan transaksi berdasarkan tanggal.</small>
+        </div>
         <a href="../index.php" class="btn btn-secondary">Kembali</a>
     </div>
 
@@ -105,9 +114,11 @@ $total_data = pg_fetch_assoc($query_total);
                 </div>
 
                 <div class="col-md-4 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary me-2">Filter</button>
-                    <a href="laporan.php" class="btn btn-warning me-2">Reset</a>
-                    <button type="button" onclick="window.print()" class="btn btn-success">Print</button>
+                    <div class="action-row">
+                        <button type="submit" class="btn btn-primary">Filter</button>
+                        <a href="laporan.php" class="btn btn-warning">Reset</a>
+                        <button type="button" onclick="window.print()" class="btn btn-success">Print</button>
+                    </div>
                 </div>
             </form>
         </div>
@@ -131,24 +142,21 @@ $total_data = pg_fetch_assoc($query_total);
 
             <hr>
 
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <div class="alert alert-info">
-                        <strong>Total Transaksi:</strong>
-                        <?= $total_data['total_transaksi']; ?>
-                    </div>
+            <div class="summary-strip mb-3">
+                <div class="summary-item">
+                    <span>Total Transaksi</span>
+                    <strong><?= $total_data['total_transaksi']; ?></strong>
                 </div>
 
-                <div class="col-md-6">
-                    <div class="alert alert-success">
-                        <strong>Total Pendapatan:</strong>
-                        Rp <?= number_format($total_data['total_pendapatan'], 0, ',', '.'); ?>
-                    </div>
+                <div class="summary-item">
+                    <span>Total Pendapatan</span>
+                    <strong>Rp <?= number_format($total_data['total_pendapatan'], 0, ',', '.'); ?></strong>
                 </div>
             </div>
 
-            <table class="table table-bordered table-striped align-middle">
-                <thead class="table-dark">
+            <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
                     <tr>
                         <th width="5%">No</th>
                         <th>ID Transaksi</th>
@@ -190,6 +198,7 @@ $total_data = pg_fetch_assoc($query_total);
                     <?php } ?>
                 </tbody>
             </table>
+            </div>
 
             <div class="mt-4">
                 <p><strong>Dicetak pada:</strong> <?= date('d-m-Y H:i'); ?></p>

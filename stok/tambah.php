@@ -46,14 +46,14 @@ $warna_tombol = $tipe == 'masuk' ? 'btn-success' : 'btn-danger';
     <meta charset="UTF-8">
     <title><?= $judul; ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/style.css" rel="stylesheet">
+    <link href="../assets/style.css?v=2" rel="stylesheet">
 </head>
 
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="../index.php">Sistem Kasir</a>
+        <a class="navbar-brand" href="../index.php"><img src="../assets/logo-creativity-infinity.png" alt="Creativity Infinity" class="navbar-logo" width="36" height="36">Sistem Kasir</a>
 
         <div>
             <a href="../index.php" class="btn btn-outline-light btn-sm">Dashboard</a>
@@ -65,14 +65,25 @@ $warna_tombol = $tipe == 'masuk' ? 'btn-success' : 'btn-danger';
 </nav>
 
 <div class="container mt-4">
-    <h3 class="page-title mb-3"><?= $judul; ?></h3>
+    <div class="page-header">
+        <div>
+            <h3 class="page-title mb-1"><?= $judul; ?></h3>
+            <small class="text-muted">Catat perubahan stok agar riwayat barang tetap rapi.</small>
+        </div>
+    </div>
 
     <div class="card content-card">
         <div class="card-body">
 
-            <div class="alert alert-info">
-                <strong>Produk:</strong> <?= htmlspecialchars($produk['nama_produk']); ?><br>
-                <strong>Stok Saat Ini:</strong> <?= $produk['stok']; ?>
+            <div class="summary-strip mb-3">
+                <div class="summary-item">
+                    <span>Produk</span>
+                    <strong><?= htmlspecialchars($produk['nama_produk']); ?></strong>
+                </div>
+                <div class="summary-item">
+                    <span>Stok Saat Ini</span>
+                    <strong><?= $produk['stok']; ?></strong>
+                </div>
             </div>
 
             <form action="proses.php" method="POST">
@@ -97,8 +108,10 @@ $warna_tombol = $tipe == 'masuk' ? 'btn-success' : 'btn-danger';
                               placeholder="Contoh: Restock barang / Barang rusak / Koreksi stok"></textarea>
                 </div>
 
-                <button type="submit" class="btn <?= $warna_tombol; ?>">Simpan</button>
-                <a href="index.php" class="btn btn-secondary">Batal</a>
+                <div class="action-row">
+                    <button type="submit" class="btn <?= $warna_tombol; ?>">Simpan</button>
+                    <a href="index.php" class="btn btn-secondary">Batal</a>
+                </div>
             </form>
 
         </div>

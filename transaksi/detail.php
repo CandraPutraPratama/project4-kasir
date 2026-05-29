@@ -35,7 +35,7 @@ $query_detail = pg_query_params(
     <meta charset="UTF-8">
     <title>Detail Transaksi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/style.css" rel="stylesheet">
+    <link href="../assets/style.css?v=2" rel="stylesheet">
 
     <style>
         @media print {
@@ -59,7 +59,13 @@ $query_detail = pg_query_params(
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark no-print">
     <div class="container">
-        <a class="navbar-brand" href="../index.php">Project 4 - Sistem Kasir</a>
+        <a class="navbar-brand" href="../index.php"><img src="../assets/logo-creativity-infinity.png" alt="Creativity Infinity" class="navbar-logo" width="36" height="36">Sistem Kasir</a>
+
+        <div>
+            <a href="../index.php" class="btn btn-outline-light btn-sm">Dashboard</a>
+            <a href="riwayat.php" class="btn btn-outline-light btn-sm">Riwayat</a>
+            <a href="laporan.php" class="btn btn-warning btn-sm">Laporan</a>
+        </div>
     </div>
 </nav>
 
@@ -67,16 +73,25 @@ $query_detail = pg_query_params(
     <div class="card content-card">
         <div class="card-body">
 
-            <h3 class="text-center page-title">Struk Transaksi</h3>
-            <hr>
+            <div class="text-center mb-4">
+                <h3 class="page-title mb-1">Struk Transaksi</h3>
+                <small class="text-muted">Detail pembayaran dan produk yang dibeli.</small>
+            </div>
 
-            <p>
-                <strong>ID Transaksi:</strong> <?= $transaksi['id_transaksi']; ?><br>
-                <strong>Tanggal:</strong> <?= date('d-m-Y H:i', strtotime($transaksi['tanggal'])); ?>
-            </p>
+            <div class="summary-strip mb-3">
+                <div class="summary-item">
+                    <span>ID Transaksi</span>
+                    <strong><?= $transaksi['id_transaksi']; ?></strong>
+                </div>
+                <div class="summary-item">
+                    <span>Tanggal</span>
+                    <strong><?= date('d-m-Y H:i', strtotime($transaksi['tanggal'])); ?></strong>
+                </div>
+            </div>
 
-            <table class="table table-bordered align-middle">
-                <thead class="table-dark">
+            <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
                     <tr>
                         <th>No</th>
                         <th>Produk</th>
@@ -101,14 +116,15 @@ $query_detail = pg_query_params(
                     <?php } ?>
                 </tbody>
             </table>
-
-            <div class="text-end">
-                <p><strong>Total:</strong> Rp <?= number_format($transaksi['total'], 0, ',', '.'); ?></p>
-                <p><strong>Bayar:</strong> Rp <?= number_format($transaksi['bayar'], 0, ',', '.'); ?></p>
-                <p><strong>Kembalian:</strong> Rp <?= number_format($transaksi['kembalian'], 0, ',', '.'); ?></p>
             </div>
 
-            <div class="no-print">
+            <div class="receipt-total mt-3">
+                <p><span>Total</span> <strong>Rp <?= number_format($transaksi['total'], 0, ',', '.'); ?></strong></p>
+                <p><span>Bayar</span> <strong>Rp <?= number_format($transaksi['bayar'], 0, ',', '.'); ?></strong></p>
+                <p><span>Kembalian</span> <strong>Rp <?= number_format($transaksi['kembalian'], 0, ',', '.'); ?></strong></p>
+            </div>
+
+            <div class="no-print action-row mt-3">
                 <button onclick="window.print()" class="btn btn-primary">Print Struk</button>
                 <a href="riwayat.php" class="btn btn-secondary">Riwayat</a>
                 <a href="index.php" class="btn btn-success">Transaksi Baru</a>

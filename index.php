@@ -20,14 +20,14 @@ $data_pendapatan = pg_fetch_assoc($query_pendapatan);
     <meta charset="UTF-8">
     <title>Dashboard Kasir</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/style.css" rel="stylesheet">
+    <link href="assets/style.css?v=2" rel="stylesheet">
 </head>
 
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="index.php">Sistem Kasir</a>
+        <a class="navbar-brand" href="index.php"><img src="assets/logo-creativity-infinity.png" alt="Creativity Infinity" class="navbar-logo" width="36" height="36">Sistem Kasir</a>
 
         <div>
             <a href="produk/index.php" class="btn btn-outline-light btn-sm">Produk</a>
@@ -39,9 +39,15 @@ $data_pendapatan = pg_fetch_assoc($query_pendapatan);
 </nav>
 
 <div class="container mt-4">
-    <div class="mb-4">
-        <h3 class="page-title">Dashboard</h3>
-        <p class="text-muted">Ringkasan data produk dan transaksi penjualan.</p>
+    <div class="page-header">
+        <div>
+            <h3 class="page-title mb-1">Dashboard</h3>
+            <p class="text-muted mb-0">Ringkasan produk, stok, transaksi, dan pendapatan toko.</p>
+        </div>
+        <div class="actions">
+            <a href="transaksi/index.php" class="btn btn-primary">Transaksi Baru</a>
+            <a href="transaksi/laporan.php" class="btn btn-outline-secondary">Laporan</a>
+        </div>
     </div>
 
     <div class="row g-3">
@@ -84,9 +90,9 @@ $data_pendapatan = pg_fetch_assoc($query_pendapatan);
 
     <div class="card content-card mt-4">
         <div class="card-body">
-            <h5 class="mb-3">Menu Utama</h5>
+            <h5 class="mb-3">Akses Cepat</h5>
 
-            <div class="main-menu">
+            <div class="main-menu dashboard-actions">
                 <a href="produk/index.php" class="btn btn-primary">Kelola Produk</a>
                 <a href="stok/index.php" class="btn btn-info">Kelola Stok</a>
                 <a href="transaksi/index.php" class="btn btn-success">Transaksi Baru</a>

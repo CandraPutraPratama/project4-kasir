@@ -10,30 +10,41 @@ $query = pg_query($conn, "SELECT * FROM transaksi ORDER BY id_transaksi DESC");
     <meta charset="UTF-8">
     <title>Riwayat Transaksi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/style.css" rel="stylesheet">
+    <link href="../assets/style.css?v=2" rel="stylesheet">
 </head>
 
 <body class="bg-light">
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="../index.php">Project 4 - Sistem Kasir</a>
+        <a class="navbar-brand" href="../index.php"><img src="../assets/logo-creativity-infinity.png" alt="Creativity Infinity" class="navbar-logo" width="36" height="36">Sistem Kasir</a>
+
+        <div>
+            <a href="../index.php" class="btn btn-outline-light btn-sm">Dashboard</a>
+            <a href="../produk/index.php" class="btn btn-outline-light btn-sm">Produk</a>
+            <a href="../stok/index.php" class="btn btn-outline-light btn-sm">Stok</a>
+            <a href="index.php" class="btn btn-outline-light btn-sm">Transaksi</a>
+            <a href="laporan.php" class="btn btn-warning btn-sm">Laporan</a>
+        </div>
     </div>
 </nav>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <div>
-        <h3 class="page-title mb-0">Riwayat Transaksi</h3>
-        <small class="text-muted">Daftar transaksi penjualan yang sudah tersimpan</small>
-    </div>
+<div class="container mt-4">
+    <div class="page-header">
+        <div>
+            <h3 class="page-title mb-1">Riwayat Transaksi</h3>
+            <small class="text-muted">Daftar transaksi penjualan yang sudah tersimpan.</small>
+        </div>
 
-    <a href="laporan.php" class="btn btn-warning">Laporan Penjualan</a>
+        <a href="laporan.php" class="btn btn-warning">Laporan Penjualan</a>
+    </div>
 
     <div class="card content-card">
         <div class="card-body">
 
-            <table class="table table-bordered table-striped align-middle">
-                <thead class="table-dark">
+            <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
                     <tr>
                         <th width="5%">No</th>
                         <th>Tanggal</th>
@@ -73,8 +84,11 @@ $query = pg_query($conn, "SELECT * FROM transaksi ORDER BY id_transaksi DESC");
                     <?php } ?>
                 </tbody>
             </table>
+            </div>
 
-            <a href="../index.php" class="btn btn-secondary">Kembali</a>
+            <div class="mt-3">
+                <a href="../index.php" class="btn btn-secondary">Kembali</a>
+            </div>
 
         </div>
     </div>
